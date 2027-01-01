@@ -44,11 +44,15 @@ python build.py --blender "C:\Blender\blender.exe" --tacz "D:\Packs\tacz.jar" --
 4. 选中枪身或骨架，在「贴图/模型控制」切换贴图和弹匣款式。备用弹匣默认隐藏，可单独控制插拔和位置。
 5. 在「独立配件」或「弹匣与弹药」中添加独立对象。使用「选中总控」移动整个配件。
 
+## 界面语言
+
+插件界面与模型内容跟随 Blender 的界面语言：简体中文显示原文，Русский 显示俄语，其余语言（包括 English）显示英语。翻译表位于 [tacz_workshop/i18n.py](tacz_workshop/i18n.py)，以原始中文作为消息 ID。打包时会为技能表、骨骼、集合、材质、节点标签和自定义属性生成独立的 `assets/zh`、`assets/en`、`assets/ru` 资产副本，插件按当前界面语言加载对应副本，原始中文资产保持不变。
+
 ## 源码与资源
 
 - [tacz_workshop](tacz_workshop) 包含 Blender 侧栏、操作符和资产目录。
 - [rigs](rigs) 包含各型号的几何转换、材质、绑定和控制面板脚本。
-- [bake.py](bake.py) 生成资产库，[pack.py](pack.py) 打包，[test.py](test.py) 执行 Blender 集成测试。请通过根目录的 build.py 调用这些脚本。
+- [bake.py](bake.py) 生成中文资产库，[localize.py](localize.py) 生成英文和俄文资产副本，[pack.py](pack.py) 打包，[test.py](test.py) 在三种语言下执行 Blender 集成测试。请通过根目录的 build.py 调用这些脚本。
 
 本项目为非官方社区工具。仓库源码采用 [GPL-3.0](LICENSE)。TaCZ、MCS2 等第三方资源由各自作者提供，本项目不授予其再分发权。请勿直接提交原始资源包或本地生成的含资源安装包。
 

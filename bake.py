@@ -3,7 +3,8 @@ from pathlib import Path
 from mathutils import Vector as V
 D=B.data;C=B.context
 here=Path(__file__).resolve().parent
-out=here/'tacz_workshop'/'assets'
+out=here/'tacz_workshop'/'assets'/'zh'
+out.mkdir(parents=True,exist_ok=True)
 files=sorted(p for p in (here/'rigs').glob('*/*.blend') if p.parent.name in ('AWM','Glock17','HK416A5','MCS2_AK47','MCS2_M4A1S','Timeless50'))
 def openfile(path):
  B.ops.wm.open_mainfile(filepath=str(path),load_ui=False,use_scripts=False)
@@ -142,7 +143,7 @@ for path,title in zip(files,names):
   import sys
   sys.path.insert(0,str(here))
   from tacz_workshop import compact_mag
-  compact_mag(r)
+  compact_mag(r,'面板','弹匣款式')
  export(k,col,r,title,'gun',skins)
  if 'M4A1S' in k:single('silencer','M4A1-S 消音器',[D.objects['M4A1-S 消音器 · '+s] for s in skins[:7]],skins=skins[:7])
  if k=='HK416A5':

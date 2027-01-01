@@ -24,7 +24,7 @@ def main():
     output.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="workshop-", dir=output) as tmp:
         work = Path(tmp)
-        for name in ("bake.py", "pack.py", "test.py"):
+        for name in ("bake.py", "localize.py", "pack.py", "test.py"):
             shutil.copyfile(SOURCE / name, work / name)
         for name in ("rigs", "tacz_workshop"):
             shutil.copytree(SOURCE / name, work / name,
@@ -44,6 +44,7 @@ def main():
         for script in sorted((work / "rigs").glob("*/source/build.py")):
             run(script)
         run(work / "bake.py")
+        run(work / "localize.py")
         if args.test:
             run(work / "test.py")
         subprocess.run([sys.executable, "pack.py"], cwd=work, check=True)
